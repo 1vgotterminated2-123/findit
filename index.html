@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>FindIt — School Lost & Found</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="FindIt home"><span class="brand-mark">F</span><span>FindIt</span></a>
+      <nav class="top-actions">
+        <button class="button button-quiet" id="nav-directory">School directory</button>
+        <button class="button button-quiet" id="nav-dashboard">My account</button>
+        <button class="button button-primary" id="nav-signin">Sign in</button>
+        <button class="button button-quiet hidden" id="nav-signout">Sign out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home-view" class="view">
+        <div class="hero">
+          <div class="eyebrow">A simpler lost-and-found for schools</div>
+          <h1>Lost something?<br><span>Find it.</span></h1>
+          <p>One organized place for school communities to report, search for, and recover lost belongings.</p>
+          <div class="hero-actions">
+            <button class="button button-primary button-large" id="hero-directory">Find my school</button>
+            <button class="button button-secondary button-large" id="hero-register">Register a school</button>
+          </div>
+          <div class="hero-note"><span class="dot"></span> Each school gets its own private, configurable space.</div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon">⌕</div><h3>Search listings</h3><p>Browse found items and filter by category, color, or location.</p></article>
+          <article class="feature-card"><div class="feature-icon">＋</div><h3>Report an item</h3><p>Submit a lost or found report in a few simple steps.</p></article>
+          <article class="feature-card"><div class="feature-icon">✓</div><h3>Recover safely</h3><p>Schools review claims and coordinate collection through staff.</p></article>
+        </div>
+        <section class="callout">
+          <div><div class="eyebrow">FOR SCHOOL COMMUNITIES</div><h2>Bring your school's lost-and-found online.</h2><p>Set your own access rules, drop-off process, approval steps, and school branding.</p></div>
+          <button class="button button-primary" id="callout-register">Get started</button>
+        </section>
+      </section>
+
+      <section id="directory-view" class="view hidden">
+        <div class="page-heading"><div class="eyebrow">Find your community</div><h1>School directory</h1><p>Choose your school to open its FindIt page.</p></div>
+        <div class="search-row"><input id="school-search" type="search" placeholder="Search schools by name..." autocomplete="off"><button class="button button-primary" id="search-schools">Search</button></div>
+        <div id="school-list" class="school-grid"><div class="empty-state">Loading schools…</div></div>
+      </section>
+
+      <section id="school-view" class="view hidden">
+        <div class="school-banner">
+          <div class="school-avatar" id="school-avatar">S</div>
+          <div class="school-banner-copy"><div class="eyebrow">SCHOOL LOST & FOUND</div><h1 id="school-title">School</h1><p id="school-subtitle">Find and report belongings.</p></div>
+          <button class="button button-secondary" id="back-directory">All schools</button>
+        </div>
+        <div id="access-panel" class="panel hidden">
+          <div class="panel-icon">🔒</div><h2>School access code</h2><p>This school requires an access code to continue. Ask a school administrator if you need one.</p>
+          <form id="access-form" class="inline-form"><input id="access-code" type="password" placeholder="Enter access code" required><button class="button button-primary">Continue</button></form>
+          <div id="access-message" class="form-message" aria-live="polite"></div>
+        </div>
+        <div id="school-content">
+          <div class="school-tools">
+            <input id="item-search" type="search" placeholder="Search items...">
+            <select id="category-filter"><option value="">All categories</option><option>Clothing</option><option>Water bottle</option><option>Electronics</option><option>School supplies</option><option>Accessories</option><option>Other</option></select>
+            <button class="button button-primary" id="report-lost">＋ I lost something</button>
+            <button class="button button-secondary" id="report-found">＋ I found something</button>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow">RECENTLY REPORTED</div><h2>Found items</h2></div><span id="listing-count" class="muted"></span></div>
+          <div id="item-list" class="item-grid"><div class="empty-state">Loading listings…</div></div>
+        </div>
+      </section>
+
+      <section id="register-view" class="view hidden">
+        <div class="page-heading"><div class="eyebrow">JOIN FINDIT</div><h1>Register your school</h1><p>Submit your school for review. A platform administrator must approve it before its FindIt page becomes active.</p></div>
+        <form id="school-register-form" class="form-card">
+          <div class="form-grid">
+            <label>School name<input name="schoolName" required maxlength="90" placeholder="e.g. Lincoln High School"></label>
+            <label>School type<select name="schoolType" required><option value="">Choose one</option><option>Elementary</option><option>Middle school</option><option>High school</option><option>College / University</option><option>Other</option></select></label>
+            <label>City<input name="city" required maxlength="70" placeholder="City"></label>
+            <label>State / region<input name="region" required maxlength="50" placeholder="State or region"></label>
+            <label class="full">School website (optional)<input name="website" type="url" placeholder="https://"></label>
+            <label>Contact / administrator name<input name="contactName" required maxlength="80"></label>
+            <label>Administrator email<input name="contactEmail" type="email" required maxlength="120"></label>
+          </div>
+          <div class="notice">You'll need to sign in before submitting. Please only register a school if you're authorized to represent it.</div>
+          <button class="button button-primary button-large" type="submit">Submit school for approval</button>
+          <div id="register-message" class="form-message" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="account-view" class="view hidden">
+        <div class="page-heading"><div class="eyebrow">YOUR FINDIT</div><h1>Account</h1><p id="account-email">Sign in to manage your reports and claims.</p></div>
+        <div id="auth-panel" class="form-card">
+          <div class="tabs"><button class="tab active" data-auth-tab="signin">Sign in</button><button class="tab" data-auth-tab="signup">Create account</button></div>
+          <form id="auth-form">
+            <label>Email address<input id="auth-email" type="email" required autocomplete="email"></label>
+            <label>Password<input id="auth-password" type="password" required minlength="8" autocomplete="current-password"></label>
+            <button class="button button-primary button-large" id="auth-submit">Sign in</button>
+            <button class="button button-google" type="button" id="google-signin">Continue with Google</button>
+            <div id="auth-message" class="form-message" aria-live="polite"></div>
+          </form>
+        </div>
+        <div id="signed-in-panel" class="panel hidden">
+          <h2>You're signed in</h2><p id="signed-in-email"></p>
+          <p class="muted">Your school reports and claims will appear here as those features are enabled for your school.</p>
+          <button class="button button-secondary" id="account-signout">Sign out</button>
+        </div>
+      </section>
+
+      <section id="report-view" class="view hidden">
+        <div class="page-heading"><div class="eyebrow" id="report-eyebrow">SCHOOL REPORT</div><h1 id="report-title">Report an item</h1><p id="report-description">Give enough detail to help identify the item.</p></div>
+        <form id="item-report-form" class="form-card">
+          <div class="form-grid">
+            <label>Item name<input name="title" required maxlength="70" placeholder="e.g. Black insulated water bottle"></label>
+            <label>Category<select name="category" required><option value="">Choose category</option><option>Clothing</option><option>Water bottle</option><option>Electronics</option><option>School supplies</option><option>Accessories</option><option>Other</option></select></label>
+            <label>Color<input name="color" required maxlength="35" placeholder="e.g. Black"></label>
+            <label>Brand (optional)<input name="brand" maxlength="50"></label>
+            <label>Location<select name="location" required><option value="">Choose location</option><option>Main office</option><option>Gym</option><option>Cafeteria</option><option>Library</option><option>Classroom</option><option>Hallway</option><option>Outside</option><option>Other / not sure</option></select></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label class="full">Description<textarea name="description" rows="3" maxlength="500" placeholder="Distinctive details. Don't include private information."></textarea></label>
+          </div>
+          <div class="notice" id="report-notice">Photos are disabled in this free-plan version. Do not include phone numbers, home addresses, or sensitive personal information.</div>
+          <button class="button button-primary button-large" type="submit">Submit report</button>
+          <button class="button button-quiet" type="button" id="cancel-report">Cancel</button>
+          <div id="report-message" class="form-message" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="admin-view" class="view hidden">
+        <div class="page-heading"><div class="eyebrow">SCHOOL MANAGEMENT</div><h1>Administrator dashboard</h1><p>Manage your school's FindIt settings and moderation queue.</p></div>
+        <div class="notice">The administrator dashboard UI is a starter shell. Secure school settings, moderation actions, and approval queues are the next implementation step.</div>
+        <div class="feature-grid">
+          <article class="feature-card"><h3>School settings</h3><p>Access mode, drop-off requirements, reports, claims, and notifications.</p></article>
+          <article class="feature-card"><h3>Moderation</h3><p>Review found items and ownership claims before completion.</p></article>
+          <article class="feature-card"><h3>Staff & members</h3><p>Manage school administrators and authorized members.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="./"><span class="brand-mark">F</span> FindIt</a><span>Built for school communities.</span><span id="footer-status">Connecting…</span></footer>
+  </div>
+
+  <dialog id="signin-dialog" class="modal">
+    <form method="dialog" class="modal-close"><button class="icon-button" aria-label="Close">×</button></form>
+    <h2>Sign in to FindIt</h2><p>Sign in to submit reports or manage your school.</p>
+    <button class="button button-primary button-large" id="dialog-signin">Continue to sign in</button>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
